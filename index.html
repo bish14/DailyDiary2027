@@ -295,7 +295,7 @@
       <!-- 10 Workspace Navigation Tabs -->
       <nav class="space-y-1 flex-1" id="nav-tabs" aria-label="Workspaces"></nav>
 
-      <!-- Sidebar Footer: Cloud Sync (Google Auth) + Unique Visitors Badge + Backup & Data -->
+      <!-- Sidebar Footer: Cloud Sync (Google Auth) + Unique Visitors & Live Online Badge + Backup & Data -->
       <div class="pt-4 mt-4 border-t border-soft space-y-2.5">
         <!-- Google OAuth & Cloud Sync Card -->
         <div id="auth-card" class="rounded-2xl bg-subtle/80 border border-soft p-2.5">
@@ -333,13 +333,22 @@
           </div>
         </div>
 
-        <!-- Supabase Unique Visitors Badge -->
-        <div id="visitor-badge" title="Unique visitors" class="flex items-center justify-between px-3 py-2 rounded-xl bg-subtle/80 border border-soft text-xs text-muted">
-          <span class="flex items-center gap-1.5">
-            <span>☕</span>
-            <span id="visitor-count-text" class="font-medium text-main">Loading...</span>
-          </span>
-          <span id="visitor-status-dot" class="w-2 h-2 rounded-full bg-accent opacity-75"></span>
+        <!-- Supabase Unique Visitors & Live Online Badge -->
+        <div id="visitor-badge" title="Total unique visitors & live brewers" class="px-3 py-2 rounded-xl bg-subtle/80 border border-soft text-xs text-muted space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <span>☕</span>
+              <span id="visitor-count-text" class="font-medium text-main">Loading...</span>
+            </span>
+            <span id="visitor-status-dot" class="w-2 h-2 rounded-full bg-accent opacity-75"></span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] pt-1.5 border-t border-soft">
+            <span class="flex items-center gap-1.5">
+              <span id="online-dot" class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--success);"></span>
+              <span id="online-count-text" class="text-muted">Connecting...</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-wider opacity-70">Live</span>
+          </div>
         </div>
 
         <button onclick="openBackupModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-subtle hover:opacity-90 text-xs font-semibold text-main transition">
@@ -411,8 +420,7 @@
 
   <script>
     /* =====================================================================
-       SUPABASE CONFIGURATION (UNIQUE VISITORS + GOOGLE OAUTH CLOUD SYNC)
-       Replace these two placeholders with your Supabase Project URL & Anon Key
+       SUPABASE CONFIGURATION (UNIQUE VISITORS + LIVE PRESENCE + GOOGLE SYNC)
        ===================================================================== */
     const SUPABASE_URL = 'https://aveaxpglwflxctcfbael.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_7Agf5pqWkAnUsWu3bwH9rw_TbUyaMBQ';
@@ -543,7 +551,6 @@
         if (error) throw error;
 
         if (data && data.data && Object.keys(data.data).length > 0) {
-          // Cloud data exists: load it into the app and localStorage
           state = Object.assign(createDefaultState(), data.data);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           setTheme(state.theme || 'oat-latte');
@@ -551,7 +558,6 @@
           renderWorkspace();
           setSyncStatus('synced');
         } else {
-          // First time signing in: upload current localStorage state to cloud
           await pushStateToCloud(true);
         }
       } catch (err) {
@@ -607,7 +613,7 @@
 
         const formatted = Number(count).toLocaleString();
         countEl.textContent = `${formatted} unique ${Number(count) === 1 ? 'brewer' : 'brewers'}`;
-        badgeEl.title = 'Live unique visitors powered by Supabase';
+        badgeEl.title = 'Live unique visitors & online presence powered by Supabase';
         dotEl.style.backgroundColor = 'var(--success)';
       } catch (err) {
         console.warn('Supabase visitor counter unavailable:', err);
@@ -615,6 +621,34 @@
         badgeEl.title = 'Could not reach Supabase';
         dotEl.style.backgroundColor = 'var(--text-muted)';
       }
+    }
+
+    function initOnlinePresence() {
+      const onlineEl = document.getElementById('online-count-text');
+      const dotEl = document.getElementById('online-dot');
+
+      if (!supabaseClient) {
+        onlineEl.textContent = '1 brewing now';
+        dotEl.classList.remove('animate-pulse');
+        dotEl.style.backgroundColor = 'var(--text-muted)';
+        return;
+      }
+
+      const tabId = uid();
+      const channel = supabaseClient.channel('daily-brew-online', {
+        config: { presence: { key: tabId } }
+      });
+
+      channel
+        .on('presence', { event: 'sync' }, () => {
+          const activeUsers = Object.keys(channel.presenceState()).length;
+          onlineEl.textContent = `${activeUsers} ${activeUsers === 1 ? 'person' : 'people'} brewing now`;
+        })
+        .subscribe(async (status) => {
+          if (status === 'SUBSCRIBED') {
+            await channel.track({ online_at: new Date().toISOString() });
+          }
+        });
     }
 
     /* =====================================================================
@@ -1885,6 +1919,7 @@
       renderNav();
       renderWorkspace();
       initUniqueVisitorsCounter();
+      initOnlinePresence();
       initSupabaseAuth();
     });
   </script>
