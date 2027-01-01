@@ -418,8 +418,7 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_7Agf5pqWkAnUsWu3bwH9rw_TbUyaMBQ';
 
     const isSupabaseConfigured =
-      SUPABASE_URL && SUPABASE_URL !== 'https://aveaxpglwflxctcfbael.supabase.co' &&
-      SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'sb_publishable_7Agf5pqWkAnUsWu3bwH9rw_TbUyaMBQ' &&
+      Boolean(SUPABASE_URL && SUPABASE_ANON_KEY) &&
       typeof window.supabase !== 'undefined';
 
     const supabaseClient = isSupabaseConfigured
