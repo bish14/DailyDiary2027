@@ -292,7 +292,7 @@
         </div>
       </div>
 
-      <!-- 10 Workspace Navigation Tabs -->
+      <!-- 11 Workspace Navigation Tabs -->
       <nav class="space-y-1 flex-1" id="nav-tabs" aria-label="Workspaces"></nav>
 
       <!-- Sidebar Footer: Cloud Sync (Google Auth) + Unique Visitors & Live Online Badge + Backup & Data -->
@@ -652,6 +652,78 @@
     }
 
     /* =====================================================================
+       WELLNESS STUDIO STATIC DATA (YOGA, CALISTHENICS, GLUCOSE HACKS)
+       ===================================================================== */
+    const YOGA_SEQUENCE = [
+      { id: 'y1', step: '01', name: 'Hridgati Daud', sub: 'Dynamic Warm-Up · 1–2 min', desc: 'Gentle, rhythmic jogging in place to awaken circulation, warm the joints, and elevate your morning energy.' },
+      { id: 'y2', step: '02', name: 'Marjari Asana', sub: 'Cat-Cow Flow · 8–10 breaths', desc: 'Warm up the spine early by synchronizing gentle arches on the inhale and slow rounding on the exhale.' },
+      { id: 'y3', step: '03', name: 'Surya Namaskar', sub: 'Sun Salutation · 3–6 rounds', desc: 'Flow smoothly through all 12 postures with steady nasal breathing to build full-body warmth and mobility.' },
+      { id: 'y4', step: '04', name: 'Tadasana & Vrikshasana', sub: 'Mountain & Tree Pose · 30–45s each side', desc: 'Root evenly through your feet, lengthen the spine, and fix a soft gaze ahead to cultivate balance and focus.' },
+      { id: 'y5', step: '05', name: 'Trikonasana', sub: 'Triangle Pose · 30s each side', desc: 'Open the chest, hips, and side body while keeping both legs engaged and the neck relaxed.' },
+      { id: 'y6', step: '06', name: 'Paschimottanasana', sub: 'Seated Forward Fold · 45–60s', desc: 'Hinge from the hips with a long spine (slight knee bend is fine) to release the hamstrings and calm the mind.' },
+      { id: 'y7', step: '07', name: 'Setu Bandhasana', sub: 'Bridge Pose · 30–45s', desc: 'A natural counter-stretch to forward folding—press through the heels to lift the hips and open the chest.' },
+      { id: 'y8', step: '08', name: 'Naukasana', sub: 'Boat Pose · 20–30s × 2', desc: 'Lift the chest and balance on the sit bones with shins parallel or legs extended to awaken deep core strength.' },
+      { id: 'y9', step: '09', name: 'Supta Matsyendrasana', sub: 'Supine Spinal Twist · 30s each side', desc: 'Drop knees gently side to side while keeping shoulders grounded to unwind the lower back before rest.' },
+      { id: 'y10', step: '10', name: 'Savasana', sub: 'Corpse Pose · 2–5 min', desc: 'Lie flat with palms facing up, soften the jaw and shoulders, and let the nervous system integrate the practice.' },
+      { id: 'y11', step: '11', name: 'Anulom Vilom & Bhramari', sub: 'Pranayama · 5–7 min', desc: 'Finish with slow alternate-nostril breathing followed by 5–7 rounds of humming bee breath for calm clarity.' }
+    ];
+
+    const CALISTHENICS_GUIDE = [
+      {
+        id: 'c1',
+        name: 'Squats',
+        focus: 'Lower Body & Mobility',
+        cue: 'Move slowly and with control (3 seconds down, pause, drive through the full foot). Keep chest tall and knees tracking over toes.',
+        levels: {
+          beginner: 'Chair-Assisted / Box Squats — 3 sets × 10–12 reps',
+          standard: 'Slow Bodyweight Squats — 3 sets × 15–20 reps',
+          challenge: 'Tempo Squats (4s lower) or Split Squats — 4 sets × 12–15 reps'
+        }
+      },
+      {
+        id: 'c2',
+        name: 'Push-Ups',
+        focus: 'Chest, Shoulders & Arms',
+        cue: 'Keep a straight line from head to heels, brace your core, and angle elbows ~45° from your torso rather than flaring wide.',
+        levels: {
+          beginner: 'Wall or Counter-Height Incline Push-Ups — 3 sets × 10–12 reps',
+          standard: 'Controlled Floor Push-Ups — 3 sets × 10–15 reps',
+          challenge: 'Decline or 3-Second Tempo Push-Ups — 4 sets × 10–15 reps'
+        }
+      },
+      {
+        id: 'c3',
+        name: 'Core Stability (Planks & Dead Bugs)',
+        focus: 'Deep Core · Neck-Safe',
+        cue: 'Press lower back gently toward the floor on Dead Bugs, breathe steadily, and avoid pulling on your neck. Optional: slow controlled crunches if comfortable.',
+        levels: {
+          beginner: 'Knee Plank (20–30s) + Bent-Knee Dead Bugs — 3 sets',
+          standard: 'Forearm Plank (45s) + Full Dead Bugs (10/side) — 3 sets',
+          challenge: 'Hollow Body Hold (30s) + Slow Dead Bugs (14/side) — 3 sets'
+        }
+      },
+      {
+        id: 'c4',
+        name: 'Back & Posture (Superman & Rows)',
+        focus: 'Posterior Chain & Pull Balance',
+        cue: 'Balances out push-ups and desk posture. Squeeze shoulder blades gently together, keep chin slightly tucked, and pause for 2 seconds at the top.',
+        levels: {
+          beginner: 'Prone Y-T-W Lifts or Wall Angels — 3 sets × 10 reps',
+          standard: 'Superman Holds (20–30s) or Towel/Doorframe Rows — 3 sets × 12',
+          challenge: 'Extended Superman (45s) + Single-Arm Doorframe Rows — 3 sets × 12'
+        }
+      }
+    ];
+
+    const GLUCOSE_HACKS = [
+      { id: 'gh1', title: 'Eat in the Right Order (Veggie Starter)', desc: 'Start with greens/fiber first, then protein & healthy fats, and save starches & sweets for last.' },
+      { id: 'gh2', title: 'Have a Savory Breakfast', desc: 'Fuel your morning with protein, fiber, and healthy fats instead of sweet cereals, pastries, or fruit juices.' },
+      { id: 'gh3', title: 'Dress Your Carbs', desc: 'Avoid "naked" carbs—pair fruit, oats, or grains with nuts, seeds, peanut butter, curd, or paneer.' },
+      { id: 'gh4', title: 'Move for 10 Minutes After Meals', desc: 'Take a light walk or do gentle chores within 60 minutes of eating so muscles absorb glucose naturally.' },
+      { id: 'gh5', title: 'Sweets as Dessert Only', desc: 'Every sugar is sugar (white, honey, jaggery, maple). If you have a treat, enjoy it right after a meal—never on an empty stomach.' }
+    ];
+
+    /* =====================================================================
        STATE & LOCALSTORAGE PERSISTENCE
        ===================================================================== */
     const STORAGE_KEY = 'dailyBrewData_v1';
@@ -683,6 +755,7 @@
       { id: 'goals', label: 'Goals', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>' },
       { id: 'journal', label: 'Journal', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>' },
       { id: 'health', label: 'Health & Meals', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>' },
+      { id: 'wellness', label: 'Wellness Studio', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>' },
       { id: 'money', label: 'Money', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>' },
       { id: 'trips', label: 'Trips', icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>' }
     ];
@@ -715,6 +788,7 @@
         userName: '',
         currency: '₹',
         journalScriptMode: false,
+        calisthenicsLevel: 'standard',
         days: {},
         weekTasks: {},
         monthNotes: {},
@@ -774,15 +848,19 @@
           mood: null,
           meals: { breakfast: '', lunch: '', dinner: '', snacks: '' },
           movement: '',
-          sleep: ''
+          sleep: '',
+          wellnessChecks: {}
         };
       }
       if (!state.days[dk].meals) state.days[dk].meals = { breakfast: '', lunch: '', dinner: '', snacks: '' };
+      if (!state.days[dk].wellnessChecks) state.days[dk].wellnessChecks = {};
       return state.days[dk];
     }
 
     // Session UI State
     let activeTab = 'today';
+    let wellnessSubTab = 'yoga'; // yoga | calisthenics | nutrition
+    let showNidraPlayer = false;
     let selectedDateKey = formatDateKey(new Date());
     let weekOffset = 0;
     let calendarViewDate = new Date();
@@ -790,7 +868,7 @@
 
     // Pomodoro Timer State
     let pomo = {
-      mode: 'focus', // focus (25m) | short (5m) | long (15m)
+      mode: 'focus',
       secondsLeft: 25 * 60,
       totalSeconds: 25 * 60,
       running: false,
@@ -978,6 +1056,7 @@
         goals: renderGoalsView,
         journal: renderJournalView,
         health: renderHealthView,
+        wellness: renderWellnessStudioView,
         money: renderMoneyView,
         trips: renderTripsView
       };
@@ -1688,7 +1767,10 @@
             <p class="text-xs uppercase tracking-widest font-semibold text-accent mb-1">Nourish &amp; Move</p>
             <h2 class="font-script text-5xl text-main leading-none">Health &amp; Meals</h2>
           </div>
-          <input type="date" value="${selectedDateKey}" onchange="selectedDateKey=this.value; renderWorkspace();" class="brew-input px-3 py-2 text-xs font-medium self-start no-print" />
+          <div class="flex items-center gap-2 self-start no-print">
+            <button onclick="switchTab('wellness')" class="px-3.5 py-2 rounded-xl bg-accent-soft text-xs font-semibold hover:opacity-90 transition">Open Wellness Studio &rarr;</button>
+            <input type="date" value="${selectedDateKey}" onchange="selectedDateKey=this.value; renderWorkspace();" class="brew-input px-3 py-2 text-xs font-medium" />
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
@@ -1712,7 +1794,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div class="bg-card border border-soft rounded-3xl p-5">
             <label class="block text-xs font-bold uppercase tracking-wider text-accent mb-2">🏃 Movement / Workout</label>
-            <input type="text" value="${escapeHtml(day.movement || '')}" placeholder="e.g. 30 min walk, yoga, gym..."
+            <input type="text" value="${escapeHtml(day.movement || '')}" placeholder="e.g. 30 min walk, yoga, calisthenics..."
               oninput="updateDayQuickField('movement', this.value)" class="brew-input w-full px-3.5 py-2.5 text-sm" />
           </div>
           <div class="bg-card border border-soft rounded-3xl p-5">
@@ -1728,7 +1810,255 @@
     function updateDayQuickField(k, v) { getDayData(selectedDateKey)[k] = v; saveState(); }
 
     /* =====================================================================
-       9. MONEY WORKSPACE (DEFAULT ₹ INR + CURRENCY SWITCHER)
+       9. WELLNESS STUDIO WORKSPACE (YOGA & NIDRA · CALISTHENICS · NUTRITION)
+       ===================================================================== */
+    function toggleWellnessCheck(itemId) {
+      const day = getDayData(selectedDateKey);
+      day.wellnessChecks[itemId] = !day.wellnessChecks[itemId];
+      saveState();
+      renderWorkspace();
+    }
+
+    function setCalisthenicsLevel(lvl) {
+      state.calisthenicsLevel = lvl;
+      saveState();
+      renderWorkspace();
+    }
+
+    function renderWellnessStudioView() {
+      const day = getDayData(selectedDateKey);
+      const checks = day.wellnessChecks || {};
+
+      let subContent = '';
+
+      if (wellnessSubTab === 'yoga') {
+        const yogaDone = YOGA_SEQUENCE.filter(y => checks[y.id]).length;
+        subContent = `
+          <!-- Guided Yoga Nidra Card -->
+          <section class="bg-card border border-soft rounded-3xl p-6 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider font-bold px-2.5 py-1 rounded-full bg-accent-soft">Guided Stillness · 29 min</span>
+                <h3 class="font-script text-4xl leading-none mt-2">Yoga Nidra Intermediate</h3>
+                <p class="text-xs text-muted mt-1">Swami Niranjanananda Saraswati · Bihar School of Yoga</p>
+              </div>
+              <div class="flex items-center gap-2 self-start sm:self-center no-print">
+                <button onclick="showNidraPlayer=!showNidraPlayer; renderWorkspace();"
+                  class="px-4 py-2.5 rounded-xl bg-accent text-xs font-semibold transition">
+                  ${showNidraPlayer ? 'Hide Player' : '▶ Play Yoga Nidra'}
+                </button>
+                <a href="https://www.youtube.com/watch?v=wM6PJKqg27E" target="_blank" rel="noopener noreferrer"
+                  class="px-3.5 py-2.5 rounded-xl bg-subtle border border-soft text-xs font-semibold text-main hover:border-accent transition">
+                  YouTube ↗
+                </a>
+              </div>
+            </div>
+            ${showNidraPlayer ? `
+              <div class="mt-4 rounded-2xl overflow-hidden border border-soft aspect-video bg-black">
+                <iframe class="w-full h-full"
+                  src="https://www.youtube.com/embed/wM6PJKqg27E?rel=0"
+                  title="Yoga Nidra Intermediate by Swami Niranjanananda Saraswati"
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+              </div>
+              <p class="text-[11px] text-muted mt-2.5">Tip: Lie down in Savasana, dim your screen, and let the voice guide you through Sankalpa, body rotation, and deep rest.</p>
+            ` : ''}
+          </section>
+
+          <!-- Energizing Yoga Sequence -->
+          <section class="bg-card border border-soft rounded-3xl p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-script text-4xl leading-none">Energizing Yoga Flow</h3>
+                <p class="text-xs text-muted mt-1">Ordered for smooth transitions from warm-up to pranayama.</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent-soft">${yogaDone} / ${YOGA_SEQUENCE.length}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${YOGA_SEQUENCE.map(pose => {
+                const done = !!checks[pose.id];
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${done ? 'bg-accent-soft/60 border-accent' : 'bg-subtle border-soft hover:border-accent'}">
+                    <input type="checkbox" class="brew-check mt-0.5" ${done ? 'checked' : ''} onchange="toggleWellnessCheck('${pose.id}')" />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-bold ${done ? 'line-through text-muted' : 'text-main'}">${pose.step}. ${escapeHtml(pose.name)}</span>
+                      </div>
+                      <div class="text-[11px] font-semibold text-accent mt-0.5">${escapeHtml(pose.sub)}</div>
+                      <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHtml(pose.desc)}</p>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      } else if (wellnessSubTab === 'calisthenics') {
+        const lvl = state.calisthenicsLevel || 'standard';
+        const calDone = CALISTHENICS_GUIDE.filter(c => checks[c.id]).length;
+        subContent = `
+          <section class="bg-card border border-soft rounded-3xl p-6 mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+              <div>
+                <h3 class="font-script text-4xl leading-none">Bodyweight Calisthenics</h3>
+                <p class="text-xs text-muted mt-1">Balanced push, pull, legs, and neck-safe core. Prioritize slow, controlled reps over speed.</p>
+              </div>
+              <div class="inline-flex gap-1 p-1 rounded-2xl bg-subtle border border-soft self-start no-print">
+                ${['beginner', 'standard', 'challenge'].map(k => `
+                  <button onclick="setCalisthenicsLevel('${k}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition ${lvl === k ? 'bg-accent text-white' : 'text-muted hover:text-main'}">
+                    ${k}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${CALISTHENICS_GUIDE.map(ex => {
+                const done = !!checks[ex.id];
+                return `
+                  <div class="p-4 rounded-2xl border transition flex flex-col justify-between ${done ? 'bg-accent-soft/60 border-accent' : 'bg-subtle border-soft'}">
+                    <div>
+                      <div class="flex items-start justify-between gap-2 mb-1">
+                        <div>
+                          <span class="text-[10px] uppercase tracking-wider font-bold text-accent">${escapeHtml(ex.focus)}</span>
+                          <h4 class="text-base font-bold ${done ? 'line-through text-muted' : 'text-main'}">${escapeHtml(ex.name)}</h4>
+                        </div>
+                        <input type="checkbox" class="brew-check mt-1" ${done ? 'checked' : ''} onchange="toggleWellnessCheck('${ex.id}')" />
+                      </div>
+                      <div class="mt-2 px-3 py-2 rounded-xl bg-card border border-soft text-xs font-semibold text-main">
+                        ${escapeHtml(ex.levels[lvl])}
+                      </div>
+                      <p class="text-xs text-muted mt-2.5 leading-relaxed">${escapeHtml(ex.cue)}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-soft flex items-center justify-between text-xs text-muted">
+              <span>Rest 45–60 seconds between sets. Stop any movement if you feel sharp joint pain.</span>
+              <span class="font-bold text-accent shrink-0 ml-3">${calDone} / ${CALISTHENICS_GUIDE.length} done</span>
+            </div>
+          </section>
+        `;
+      } else {
+        const ghDone = GLUCOSE_HACKS.filter(g => checks[g.id]).length;
+        subContent = `
+          <!-- Core Food Principles -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-card border border-soft rounded-3xl p-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1.5">01 · Cut Added Sugar</div>
+              <h4 class="font-bold text-sm mb-1.5">Every Sugar Is Sugar</h4>
+              <p class="text-xs text-muted leading-relaxed">White sugar, brown sugar, honey, maple syrup, and jaggery all spike blood glucose similarly. Keep sweets as an occasional post-meal dessert.</p>
+            </div>
+            <div class="bg-card border border-soft rounded-3xl p-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1.5">02 · Eat Your Greens</div>
+              <h4 class="font-bold text-sm mb-1.5">Fiber Comes First</h4>
+              <p class="text-xs text-muted leading-relaxed">Starting meals with leafy greens, salads, or sautéed vegetables creates a gentle fiber mesh in the gut that flattens glucose spikes.</p>
+            </div>
+            <div class="bg-card border border-soft rounded-3xl p-5">
+              <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1.5">03 · Skip Refined Whites</div>
+              <h4 class="font-bold text-sm mb-1.5">Whole Over Refined</h4>
+              <p class="text-xs text-muted leading-relaxed">Skip refined white carbs (maida, white bread, white sugar, plain white rice alone), while keeping nourishing white whole foods like cauliflower, radish, garlic, onions, mushrooms, curd, and paneer.</p>
+            </div>
+          </div>
+
+          <!-- Daily Glucose Goddess Checklist -->
+          <section class="bg-card border border-soft rounded-3xl p-6 mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-script text-4xl leading-none">Glucose Goddess Daily Hacks</h3>
+                <p class="text-xs text-muted mt-1">Simple habits inspired by biochemist Jessie Inchauspé for steady energy and fewer cravings.</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent-soft">${ghDone} / ${GLUCOSE_HACKS.length}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${GLUCOSE_HACKS.map(h => {
+                const done = !!checks[h.id];
+                return `
+                  <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${done ? 'bg-accent-soft/60 border-accent' : 'bg-subtle border-soft hover:border-accent'}">
+                    <input type="checkbox" class="brew-check mt-0.5" ${done ? 'checked' : ''} onchange="toggleWellnessCheck('${h.id}')" />
+                    <div class="min-w-0 flex-1">
+                      <div class="text-sm font-bold ${done ? 'line-through text-muted' : 'text-main'}">${escapeHtml(h.title)}</div>
+                      <p class="text-xs text-muted mt-0.5 leading-relaxed">${escapeHtml(h.desc)}</p>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+            <p class="text-[11px] text-muted mt-4">Optional hack: 1 tbsp vinegar diluted in a tall glass of water before a starchy meal can help flatten spikes (skip if you experience acidity).</p>
+          </section>
+
+          <!-- Recommended Books & Audiobooks -->
+          <section class="bg-card border border-soft rounded-3xl p-6">
+            <h3 class="font-script text-4xl leading-none mb-1">Recommended Reading &amp; Audio</h3>
+            <p class="text-xs text-muted mb-4">Explore the science and 4-week recipes directly from Jessie Inchauspé (The Glucose Goddess).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-subtle border border-soft flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-soft">Start Here · The Science</span>
+                  <h4 class="text-base font-bold mt-2">Glucose Revolution</h4>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">The international bestseller explaining why blood sugar spikes happen and the 10 simple hacks to steady energy, mood, and cravings.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <a href="https://www.amazon.in/s?k=Glucose+Revolution+Jessie+Inchauspe+paperback" target="_blank" rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl bg-accent text-xs font-semibold transition">Paperback ↗</a>
+                  <a href="https://www.audible.in/pd/Glucose-Revolution-Audiobook/B09PNRLNW6" target="_blank" rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl bg-card border border-soft text-xs font-semibold text-main hover:border-accent transition">Audiobook (Audible) ↗</a>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-subtle border border-soft flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-soft">4-Week Plan · 100+ Recipes</span>
+                  <h4 class="text-base font-bold mt-2">The Glucose Goddess Method</h4>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">A practical 4-week workbook and recipe guide to turn blood-sugar-friendly eating into an effortless daily routine.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 no-print">
+                  <a href="https://www.amazon.in/s?k=The+Glucose+Goddess+Method+Jessie+Inchauspe+paperback" target="_blank" rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl bg-accent text-xs font-semibold transition">Paperback ↗</a>
+                  <a href="https://www.audible.in/pd/The-Glucose-Goddess-Method-Audiobook/B0C3D1814L" target="_blank" rel="noopener noreferrer"
+                    class="px-3.5 py-2 rounded-xl bg-card border border-soft text-xs font-semibold text-main hover:border-accent transition">Audiobook (Audible) ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs uppercase tracking-widest font-semibold text-accent mb-1">Body, Breath &amp; Nourishment</p>
+            <h2 class="font-script text-5xl text-main leading-none">Wellness Studio</h2>
+          </div>
+          <input type="date" value="${selectedDateKey}" onchange="selectedDateKey=this.value; renderWorkspace();" class="brew-input px-3 py-2 text-xs font-medium self-start no-print" />
+        </div>
+
+        <!-- 3 Clean Sub-Tabs -->
+        <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-card border border-soft mb-6 no-print">
+          <button onclick="wellnessSubTab='yoga'; renderWorkspace();"
+            class="px-4 py-2 rounded-xl text-xs font-semibold transition ${wellnessSubTab === 'yoga' ? 'bg-accent text-white' : 'text-muted hover:bg-subtle'}">
+            Yoga &amp; Nidra
+          </button>
+          <button onclick="wellnessSubTab='calisthenics'; renderWorkspace();"
+            class="px-4 py-2 rounded-xl text-xs font-semibold transition ${wellnessSubTab === 'calisthenics' ? 'bg-accent text-white' : 'text-muted hover:bg-subtle'}">
+            Calisthenics
+          </button>
+          <button onclick="wellnessSubTab='nutrition'; renderWorkspace();"
+            class="px-4 py-2 rounded-xl text-xs font-semibold transition ${wellnessSubTab === 'nutrition' ? 'bg-accent text-white' : 'text-muted hover:bg-subtle'}">
+            Nutrition &amp; Glucose Hacks
+          </button>
+        </div>
+
+        ${subContent}
+      `;
+    }
+
+    /* =====================================================================
+       10. MONEY WORKSPACE (DEFAULT ₹ INR + CURRENCY SWITCHER)
        ===================================================================== */
     function renderMoneyView() {
       const cur = state.currency || '₹';
@@ -1821,7 +2151,7 @@
     }
 
     /* =====================================================================
-       10. TRIPS WORKSPACE
+       11. TRIPS WORKSPACE
        ===================================================================== */
     function renderTripsView() {
       return `
